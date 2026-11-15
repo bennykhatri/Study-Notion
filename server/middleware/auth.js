@@ -65,7 +65,6 @@ exports.isStudent = async (req,res, next) =>
         })
     }
 } 
-
 //isInstructor
 exports.isInstructor = async (req,res, next) => 
 {
@@ -88,7 +87,6 @@ exports.isInstructor = async (req,res, next) =>
         })
     }
 } 
-
 //isAdmin
 exports.isAdmin = async (req,res, next) => 
 {
