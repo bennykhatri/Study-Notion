@@ -24,7 +24,7 @@ exports.createSection = async (req, res) =>
             {
                 $push:{courseContent: newSection._id,}
             },
-            {new:true}
+            {returnDocument:"after"}
         )
         //How to populate value of section and subsection both in the updateCourse details
         //Return response
@@ -83,7 +83,7 @@ exports.deleteSection = async(req,res) =>
     try
     {
         //Fetch Section Id - assuming we are sending the id in params
-        const {sectionId} = req.params;
+        const {sectionId} = req.body;
         //Delete Section using findbyIdAndDelete
         await Section.findByIdAndDelete(sectionId);
 

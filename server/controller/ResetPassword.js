@@ -9,7 +9,7 @@ exports.resetPasswordToken = async (req,res) =>
     try
     {
         //Fetch email from
-    const email = req.body;
+    const email = req.body.email;
 
     //Get email from the request
     const user = await User.findOne({email: email});
@@ -26,7 +26,7 @@ exports.resetPasswordToken = async (req,res) =>
     //Generate Token
     const token = crypto.randomUUID();
     //Update user by adding token and expiration time
-    const updatedDetails = await User.fineOneAndUpdate({email: email}, {token: token, resetPasswordExpires: Date.now() + 5*60*1000}, {new:true});
+    const updatedDetails = await User.findOneAndUpdate({email: email}, {token: token, resetPasswordExpires: Date.now() + 5*60*1000}, {returnDocument:"after"});
     //Create URL
     const url = `https://localhost:3000/update-password/${token}`;
 
